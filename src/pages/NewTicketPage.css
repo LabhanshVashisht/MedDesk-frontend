@@ -1,0 +1,227 @@
+/* ===== NEW TICKET PAGE ===== */
+.new-ticket-page {
+  display: flex;
+  flex-direction: column;
+  gap: 1.375rem;
+  max-width: 1100px;
+}
+
+.ticket-form { width: 100%; }
+
+.form-grid {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 1.25rem;
+  align-items: start;
+}
+
+.form-left, .form-right {
+  display: flex;
+  flex-direction: column;
+  gap: 1.125rem;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  padding: 1.375rem;
+  box-shadow: var(--shadow-xs);
+}
+
+.form-group { display: flex; flex-direction: column; gap: 0.375rem; }
+
+.form-label {
+  font-size: 0.78rem;
+  font-weight: 500;
+  color: var(--text-secondary);
+}
+
+.form-input, .form-textarea, .form-select {
+  width: 100%;
+  background: #ffffff;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 0.625rem 0.875rem;
+  font-size: 0.875rem;
+  color: var(--text-primary);
+  font-family: inherit;
+  outline: none;
+  transition: border-color var(--transition-fast), box-shadow var(--transition-fast);
+}
+
+.form-input::placeholder, .form-textarea::placeholder { color: var(--text-light); }
+
+.form-input:focus, .form-textarea:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.form-group.has-error .form-input,
+.form-group.has-error .form-textarea,
+.form-group.has-error .form-select {
+  border-color: var(--danger);
+  box-shadow: 0 0 0 3px rgba(220, 38, 38, 0.08);
+}
+
+.form-textarea { resize: vertical; min-height: 120px; }
+
+.input-meta { display: flex; justify-content: space-between; align-items: center; }
+.char-count { font-size: 0.72rem; color: var(--text-light); }
+.form-error { font-size: 0.78rem; color: var(--danger); margin: 0; }
+
+/* ── Issue Type Grid ─────────────────────────── */
+.issue-type-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0.4rem;
+}
+
+.issue-type-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.75rem 0.4rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  color: var(--text-muted);
+  font-size: 0.7rem;
+  font-weight: 500;
+  font-family: inherit;
+  text-align: center;
+}
+
+.issue-type-card:hover {
+  background: var(--bg-base);
+  border-color: #cbd5e1;
+  color: var(--text-secondary);
+}
+
+.issue-type-card.selected {
+  background: var(--primary-pale);
+  border-color: var(--primary-pale-border);
+  color: var(--primary);
+  font-weight: 600;
+}
+
+/* ── Priority Radio Cards ────────────────────── */
+.priority-list { display: flex; flex-direction: column; gap: 0.35rem; }
+
+.priority-option {
+  display: flex;
+  align-items: center;
+  gap: 0.625rem;
+  padding: 0.65rem 0.875rem;
+  background: var(--bg-surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  position: relative;
+}
+
+.priority-option input[type="radio"] { display: none; }
+
+.priority-option:hover {
+  background: var(--bg-base);
+  border-color: #cbd5e1;
+}
+
+.priority-option.selected {
+  background: color-mix(in srgb, var(--pri-color) 8%, #ffffff);
+  border-color: color-mix(in srgb, var(--pri-color) 40%, transparent);
+}
+
+.priority-dot {
+  width: 0.55rem;
+  height: 0.55rem;
+  border-radius: 50%;
+  background: var(--pri-color);
+  flex-shrink: 0;
+}
+
+.priority-label { display: block; font-size: 0.85rem; font-weight: 500; color: var(--text-primary); }
+.priority-desc { display: block; font-size: 0.72rem; color: var(--text-muted); }
+.critical-icon { margin-left: auto; color: var(--danger); }
+
+/* ── Select ──────────────────────────────────── */
+.select-wrapper { position: relative; }
+
+.form-select {
+  appearance: none;
+  cursor: pointer;
+  padding-right: 2.25rem;
+}
+
+.form-select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+}
+
+.form-select option { background: #fff; color: var(--text-primary); }
+
+.select-icon {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-light);
+  pointer-events: none;
+}
+
+/* ── Submit Button ───────────────────────────── */
+.btn-submit {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  padding: 0.75rem;
+  background: var(--primary);
+  color: #ffffff;
+  border: 1px solid var(--primary-dark);
+  border-radius: var(--radius-md);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: all var(--transition-fast);
+  font-family: inherit;
+  margin-top: 0.25rem;
+}
+
+.btn-submit:hover:not(:disabled) {
+  background: var(--primary-dark);
+  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.3);
+}
+
+.btn-submit:disabled { opacity: 0.5; cursor: not-allowed; }
+
+.spinner {
+  width: 1rem; height: 1rem;
+  border: 2px solid rgba(255, 255, 255, 0.3);
+  border-top-color: #ffffff;
+  border-radius: 50%;
+  animation: spin 0.7s linear infinite;
+}
+
+@keyframes spin { to { transform: rotate(360deg); } }
+
+.form-note {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+  text-align: center;
+  line-height: 1.5;
+}
+
+.form-note strong { color: var(--text-secondary); }
+
+/* ── Responsive ──────────────────────────────── */
+@media (max-width: 900px) {
+  .form-grid { grid-template-columns: 1fr; }
+  .issue-type-grid { grid-template-columns: repeat(3, 1fr); }
+}
+
+@media (max-width: 480px) {
+  .issue-type-grid { grid-template-columns: repeat(2, 1fr); }
+}
